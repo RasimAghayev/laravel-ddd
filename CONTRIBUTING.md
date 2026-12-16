@@ -87,10 +87,14 @@ make test        # run the test suite
 
 ## Pull Request Process
 
-1. Create a branch from `preview`: `git checkout -b phase-<n>/<topic> preview`
+1. Open (or pick) an issue, then create a branch from `test`:
+   `git checkout -b <type>/<issue>-<slug> test`
+   Allowed types: `feat fix chore docs test refactor perf ci build style security sync` (`sync/*` is used by the back-merge automation).
 2. Make your changes (one logical change per commit)
 3. Run `make verify` locally — it must be green
-4. Open a PR against `preview`
+4. Open a PR against `test` with `Closes #<issue>` in the description
+   (changes are then promoted `test` → `preview` → `main` with merge commits;
+   Dependabot and Renovate branches target `preview`)
 5. PR title must be a Conventional Commit title (e.g. `feat: add orders domain`)
 6. Fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md)
 7. Ensure CI is green before requesting review
@@ -117,7 +121,7 @@ Append `!` or `BREAKING CHANGE:` for breaking changes.
 
 ## Review Process
 
-* One PR per phase per repository
+* One issue, one branch and one PR per change
 * Maintainers merge after CI is green
 * Required status checks must pass
 * No force push to protected branches
